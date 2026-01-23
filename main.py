@@ -129,7 +129,6 @@ class EmailApp(ctk.CTk):
     def send_thread(self, data, subject, message):
         try:
             self.status_label.configure(text="Connecting...")
-            # Use '587' as default if not specified elsewhere (logic simplified)
             with smtplib.SMTP(data['SMTP'], 587) as server:
                 server.starttls()
                 server.login(data['Email'], data['Password'])
